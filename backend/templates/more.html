@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ t('nav.more') }}</h1>
+<div class="grid">
+  <a class="tile" href="{{ url_for('weather_page') }}"><span>⛅</span>{{ t('nav.weather') }}</a>
+  <a class="tile" href="{{ url_for('community') }}"><span>💬</span>{{ t('nav.community') }}</a>
+  <a class="tile" href="{{ url_for('equipment') }}"><span>🚜</span>{{ t('nav.equipment') }}</a>
+  <a class="tile" href="{{ url_for('market') }}"><span>🧺</span>{{ t('nav.market') }}</a>
+  <a class="tile" href="{{ url_for('settings') }}"><span>⚙️</span>{{ t('nav.settings') }}</a>
+</div>
+<form method="post" action="{{ url_for('logout') }}">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <button class="btn">{{ t('c.logout') }}</button>
+</form>
+{% endblock %}

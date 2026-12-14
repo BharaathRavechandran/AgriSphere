@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block body %}
+{% set s = stage_info(crop) %}
+<div class="row"><h1>{{ cname(crop.name, crop.crop_type) }}</h1><a class="btn small" href="{{ url_for('crop_form', cid=crop.id) }}">✎ {{ t('c.edit') }}</a></div>
+<div class="card">
+  <div class="row"><span class="pill">{{ t('stage.' ~ s.stage) }}</span>
+    <small class="muted">{{ crop.field_name }}{% if crop.area %} · {{ crop.area }} {{ t('c.acres') }}{% endif %}</small></div>
+  <div class="bar"><i style="width: {{ s.pct }}%"></i></div>
+  <small class="muted">{{ t('crop.planting') }}: {{ fmt_date(crop.planting_date) }} ·
+    {% if s.stage == 'notplanted' %}{{ t('crop.starts_in', days=s.left) }}
+    {% elif s.stage == 'harvest' %}{{ t('crop.ready') }}
+    {% else %}{{ t('crop.day_of', day=s.day, total=s.total) }}{% endif %}</small>
+  {% if crop.notes %}<p>{{ crop.notes }}</p>{% endif %}
+</div>
+<div class="card">
+  <h3>{{ t('money.profit_loss') }}</h3>
+  <div class="row"><span>{{ t('money.expense') }}</span><b>{{ money(expense) }}</b></div>
+  <div class="row"><span>{{ t('money.income') }}</span><b>{{ money(income) }}</b></div>
+  <div class="row {{ 'good' if income - expense >= 0 else 'badtxt' }}"><span>{{ t('money.profit') if income - expense >= 0 else t('money.loss') }}</span><b>{{ money((income - expense)|abs) }}</b></div>
+</div>
+<h2>{{ t('nav.planner') }}</h2>
+{% for tk in tasks %}
+  <div class="card row"><div>{{ '✅' if tk.done else '⬜' }} {{ tk.title or t('tt.' ~ tk.type) }}<br><small class="muted">{{ fmt_date(tk.due_date) }}</small></div></div>
+{% else %}<p class="muted">{{ t('c.none') }}</p>{% endfor %}
+<form method="post" action="{{ url_for('crop_delete', cid=crop.id) }}" data-confirm="{{ t('c.confirm_delete') }}">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <button class="btn danger">🗑 {{ t('c.delete') }}</button>
+</form>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card">
+  <h1>{{ post.title }}</h1>
+  <p class="pre">{{ post.body }}</p>
+  <small class="muted">{{ post.author }} · {{ fmt_date(post.created) }}</small>
+  <div class="actions mt">
+    <a class="btn small" href="{{ url_for('report', target='post', tid=post.id) }}">🚩 {{ t('c.report') }}</a>
+    {% if post.user_id == me.id or me.role == 'admin' %}
+    <form method="post" action="{{ url_for('post_delete', pid=post.id) }}" data-confirm="{{ t('c.confirm_delete') }}">
+      <input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn small danger">🗑 {{ t('c.delete') }}</button></form>
+    {% endif %}
+  </div>
+</div>
+<h2>💬 {{ t('comm.comments') }} ({{ comments|length }})</h2>
+{% for c in comments %}
+  <div class="card"><p class="pre">{{ c.body }}</p><small class="muted">{{ c.author }} · {{ fmt_date(c.created) }}</small></div>
+{% endfor %}
+<form method="post" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <label>{{ t('comm.add_comment') }}<textarea name="body" required maxlength="1000" rows="3"></textarea></label>
+  <button class="btn primary">{{ t('comm.post') }}</button>
+</form>
+{% endblock %}

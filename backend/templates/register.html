@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ t('auth.register') }}</h1>
+<form method="post" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <label>{{ t('c.name') }}<input name="name" required maxlength="60" autocomplete="name"></label>
+  <label>{{ t('c.phone') }}<input name="phone" inputmode="tel" required maxlength="16" autocomplete="username"></label>
+  <label>{{ t('c.password') }} <small>({{ t('auth.min6') }})</small><input name="password" type="password" minlength="6" required autocomplete="new-password"></label>
+  <label>{{ t('c.village') }}<input name="village" maxlength="80"></label>
+  <label>{{ t('auth.iam') }}
+    <select name="role">
+      <option value="farmer">{{ t('role.farmer') }}</option>
+      <option value="buyer">{{ t('role.buyer') }}</option>
+    </select>
+  </label>
+  <button class="btn primary">{{ t('auth.register') }}</button>
+</form>
+<p class="center"><a href="{{ url_for('login') }}">{{ t('auth.login') }}</a></p>
+{% endblock %}

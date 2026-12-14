@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ t('comm.ask') }}</h1>
+<form method="post" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <label>{{ t('comm.title') }}<input name="title" required maxlength="120"></label>
+  <label>{{ t('comm.body') }}<textarea name="body" required maxlength="2000" rows="6"></textarea></label>
+  <button class="btn primary">{{ t('comm.post') }}</button>
+  <a class="btn" href="{{ url_for('community') }}">{{ t('c.cancel') }}</a>
+</form>
+{% endblock %}

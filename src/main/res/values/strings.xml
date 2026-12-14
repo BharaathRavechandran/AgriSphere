@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">AgriSphere</string>
+    <string name="offline_message">No internet connection.\nAgriSphere needs the internet to work.</string>
+    <string name="retry">Try again</string>
+</resources>

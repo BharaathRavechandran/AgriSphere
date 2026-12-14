@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="row"><h1>{{ t('nav.crops') }}</h1><a class="btn primary small" href="{{ url_for('crop_form') }}">＋ {{ t('c.add') }}</a></div>
+{% for c in crops %}
+  {% set s = stage_info(c) %}
+  <a class="card" href="{{ url_for('crop_detail', cid=c.id) }}">
+    <div class="row"><b>{{ cname(c.name, c.crop_type) }}</b><span class="pill">{{ t('stage.' ~ s.stage) }}</span></div>
+    <small class="muted">{{ c.field_name }}{% if c.area %} · {{ c.area }} {{ t('c.acres') }}{% endif %}</small>
+    <div class="bar"><i style="width: {{ s.pct }}%"></i></div>
+    <small class="muted">
+      {% if s.stage == 'notplanted' %}{{ t('crop.starts_in', days=s.left) }}
+      {% elif s.stage == 'harvest' %}{{ t('crop.ready') }}
+      {% else %}{{ t('crop.day_of', day=s.day, total=s.total) }} · {{ t('crop.left', days=s.left) }}{% endif %}
+    </small>
+  </a>
+{% else %}
+  <div class="card center">🌱 {{ t('guide.no_crops') }}</div>
+{% endfor %}
+{% endblock %}

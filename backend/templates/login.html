@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="hero">🌾<h1>{{ t('app.name') }}</h1><p>{{ t('app.tagline') }}</p></div>
+<form method="post" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <label>{{ t('c.phone') }}<input name="phone" inputmode="tel" autocomplete="username" required maxlength="16"></label>
+  <label>{{ t('c.password') }}<input name="password" type="password" autocomplete="current-password" required></label>
+  <button class="btn primary">{{ t('auth.login') }}</button>
+</form>
+<p class="center">{{ t('auth.no_account') }} <a href="{{ url_for('register') }}">{{ t('auth.register') }}</a></p>
+{% endblock %}

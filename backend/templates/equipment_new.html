@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ t('equip.list') }}</h1>
+<form method="post" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <label>{{ t('equip.kind') }}<select name="kind">{% for k in kinds %}<option value="{{ k }}">{{ t('eq.' ~ k) }}</option>{% endfor %}</select></label>
+  <label>{{ t('equip.title') }}<input name="title" required maxlength="80"></label>
+  <label>{{ t('equip.rate') }} (₹)<input name="rate" type="number" min="1" step="1" inputmode="numeric" required></label>
+  <label>{{ t('equip.per') }}<select name="rate_unit">{% for u in rate_units %}<option value="{{ u }}">{{ t('ru.' ~ u) }}</option>{% endfor %}</select></label>
+  <label>{{ t('c.location') }}<input name="location" required maxlength="80" value="{{ me.village }}"></label>
+  <label>{{ t('c.details') }}<textarea name="details" maxlength="400" rows="3"></textarea></label>
+  <button class="btn primary">{{ t('c.save') }}</button>
+  <a class="btn" href="{{ url_for('equipment') }}">{{ t('c.cancel') }}</a>
+</form>
+{% endblock %}

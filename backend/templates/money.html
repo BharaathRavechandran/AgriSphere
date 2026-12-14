@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ t('nav.money') }}</h1>
+<div class="card">
+  <div class="row"><span>{{ t('money.expense') }}</span><b>{{ money(total_e) }}</b></div>
+  <div class="row"><span>{{ t('money.income') }}</span><b>{{ money(total_i) }}</b></div>
+  <div class="row {{ 'good' if total_i - total_e >= 0 else 'badtxt' }}"><span>{{ t('money.profit') if total_i - total_e >= 0 else t('money.loss') }}</span><b>{{ money((total_i - total_e)|abs) }}</b></div>
+</div>
+
+<h2>{{ t('money.per_crop') }}</h2>
+{% for s in summary %}
+  {% set p = s.income - s.expense %}
+  <div class="card">
+    <div class="row"><b>{{ cname(s.name, s.crop_type) }}</b><b class="{{ 'good' if p >= 0 else 'badtxt' }}">{{ '+' if p >= 0 else '−' }}{{ money(p|abs) }}</b></div>
+    <small class="muted">{{ t('money.expense') }} {{ money(s.expense) }} · {{ t('money.income') }} {{ money(s.income) }}</small>
+  </div>
+{% else %}<p class="muted">{{ t('guide.no_crops') }}</p>{% endfor %}
+
+{% if summary %}
+<h2>{{ t('money.add') }}</h2>
+<form method="post" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <label>{{ t('nav.crops') }}<select name="crop_id" required>{% for s in summary %}<option value="{{ s.id }}">{{ cname(s.name, s.crop_type) }}</option>{% endfor %}</select></label>
+  <label>{{ t('money.kind') }}
+    <select name="kind" id="kind"><option value="expense">{{ t('money.expense') }}</option><option value="income">{{ t('money.income') }} ({{ t('money.sale') }})</option></select></label>
+  <label id="cat-wrap">{{ t('money.category') }}
+    <select name="category">{% for c in cats %}<option value="{{ c }}">{{ t('cat.' ~ c) }}</option>{% endfor %}</select></label>
+  <label>{{ t('c.amount') }} (₹)<input name="amount" type="number" step="0.01" min="0.01" inputmode="decimal" required></label>
+  <label>{{ t('c.date') }}<input name="entry_date" type="date" value="{{ today }}" required></label>
+  <label>{{ t('c.notes') }}<input name="note" maxlength="200"></label>
+  <button class="btn primary">{{ t('c.save') }}</button>
+</form>
+{% endif %}
+
+<h2>{{ t('money.recent') }}</h2>
+{% for e in recent %}
+  <div class="card row">
+    <div>{{ '🔻' if e.kind == 'expense' else '🔺' }} <b>{{ t('cat.' ~ e.category) if e.kind == 'expense' else t('money.sale') }}</b> · {{ cname(e.crop_name, e.crop_type) }}<br>
+      <small class="muted">{{ fmt_date(e.entry_date) }} {{ e.note }}</small></div>
+    <div class="actions"><b class="{{ 'badtxt' if e.kind == 'expense' else 'good' }}">{{ money(e.amount) }}</b>
+      <form method="post" action="{{ url_for('entry_delete', eid=e.id) }}" data-confirm="{{ t('c.confirm_delete') }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn small danger">🗑</button></form></div>
+  </div>
+{% else %}<p class="muted">{{ t('c.none') }}</p>{% endfor %}
+{% endblock %}

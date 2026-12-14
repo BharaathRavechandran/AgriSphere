@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ t('nav.weather') }}</h1>
+{% if not has_loc %}
+  <div class="card warn">📍 {{ t('guide.need_location') }} <a href="{{ url_for('settings') }}">{{ t('nav.settings') }}</a></div>
+{% elif not wx %}
+  <div class="card warn">⚠️ {{ t('guide.weather_down') }}</div>
+{% else %}
+  {% set d0 = wx.daily[0] %}{% set wk, wi = weather_desc(d0.code) %}
+  <div class="card wxnow">
+    <div class="huge">{{ wi }} {{ wx.current.temp }}°C</div>
+    <div>{{ t(wk) }}</div>
+    <div class="stats">
+      <div><span>💧</span>{{ t('w.humidity') }}<b>{{ wx.current.humidity }}%</b></div>
+      <div><span>💨</span>{{ t('w.wind') }}<b>{{ wx.current.wind }} km/h</b></div>
+      <div><span>🌧️</span>{{ t('w.rain_chance') }}<b>{{ d0.rain_prob }}%</b></div>
+    </div>
+  </div>
+  <h2>{{ t('w.forecast') }}</h2>
+  {% for d in wx.daily %}
+    {% set k, ic = weather_desc(d.code) %}
+    <div class="card row">
+      <div><b>{{ ic }} {{ fmt_date(d.date) }}</b><br><small class="muted">{{ t(k) }}</small></div>
+      <div class="right"><b>{{ d.tmax }}° / {{ d.tmin }}°</b><br><small class="muted">💧 {{ d.rain_prob }}% · {{ d.rain_mm }} mm</small></div>
+    </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}

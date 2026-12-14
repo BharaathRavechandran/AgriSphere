@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ t('nav.settings') }}</h1>
+<form method="post" class="card" id="profile">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <input type="hidden" name="action" value="profile">
+  <label>{{ t('c.name') }}<input name="name" value="{{ me.name }}" required maxlength="60"></label>
+  <label>{{ t('c.language') }}
+    <select name="language">
+      {% for code, label in LANGS.items() %}<option value="{{ code }}" {{ 'selected' if code == lang }}>{{ label }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>{{ t('c.village') }}<input name="village" value="{{ me.village }}" maxlength="80"></label>
+  {% if me.role == 'farmer' %}
+  <label>{{ t('set.district') }}
+    <select name="district">
+      <option value="">—</option>
+      {% for d in districts %}<option value="{{ d }}">{{ districts[d][2] if lang == 'ta' else d }}</option>{% endfor %}
+    </select>
+  </label>
+  <input type="hidden" name="lat" id="lat"><input type="hidden" name="lon" id="lon">
+  <button type="button" class="btn" id="geo">📍 {{ t('set.use_gps') }}</button>
+  <p class="muted" id="geo-status">
+    {% if me.lat is not none %}{{ t('set.loc_saved') }}: {{ '%.2f'|format(me.lat) }}, {{ '%.2f'|format(me.lon) }}{% else %}{{ t('set.loc_help') }}{% endif %}
+  </p>
+  {% endif %}
+  <button class="btn primary">{{ t('c.save') }}</button>
+</form>
+
+<form method="post" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <input type="hidden" name="action" value="password">
+  <h3>{{ t('set.change_pw') }}</h3>
+  <label>{{ t('set.old_pw') }}<input name="old" type="password" required autocomplete="current-password"></label>
+  <label>{{ t('set.new_pw') }}<input name="new" type="password" minlength="6" required autocomplete="new-password"></label>
+  <button class="btn">{{ t('c.save') }}</button>
+</form>
+<form method="post" action="{{ url_for('logout') }}">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <button class="btn">{{ t('c.logout') }}</button>
+</form>
+{% endblock %}

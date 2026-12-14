@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ t('guide.title') }}</h1>
+<p class="muted">{{ fmt_date(today) }} · {{ t('guide.hello', name=me.name) }}</p>
+
+{% if not has_loc %}
+  <div class="card warn">📍 {{ t('guide.need_location') }} <a href="{{ url_for('settings') }}">{{ t('nav.settings') }}</a></div>
+{% elif not wx %}
+  <div class="card warn">⚠️ {{ t('guide.weather_down') }}</div>
+{% else %}
+  {% set d0 = wx.daily[0] %}
+  {% set wk, wi = weather_desc(d0.code) %}
+  <a class="card wxmini" href="{{ url_for('weather_page') }}">
+    <div class="big">{{ wi }} {{ wx.current.temp }}°C</div>
+    <div>{{ t(wk) }} · 💧 {{ d0.rain_prob }}% · {{ d0.rain_mm }} mm</div>
+  </a>
+{% endif %}
+
+{% if ncrops == 0 %}
+  <div class="card center">🌱 {{ t('guide.no_crops') }}<br><a class="btn primary" href="{{ url_for('crop_form') }}">{{ t('crop.add') }}</a></div>
+{% endif %}
+
+{% for it in items %}
+  <div class="card task {{ it.level }}">
+    <div class="tag">
+      {% if it.level == 'do' %}✅ {{ t('guide.do') }}{% elif it.level == 'skip' %}⏸️ {{ t('guide.skip') }}{% elif it.level == 'watch' %}👀 {{ t('guide.watch') }}{% else %}👍 {{ t('guide.ok') }}{% endif %}
+      · <b>{{ cname(it.crop_name, it.crop_type) }}</b>
+    </div>
+    <div class="what">{{ t(it.key, **it.params) }}</div>
+    <div class="why"><b>{{ t('guide.why') }}:</b> {{ t(it.reason, **it.rparams) }}</div>
+    {% if it.can_log %}
+    <form method="post" action="{{ url_for('guide_done') }}">
+      <input type="hidden" name="csrf" value="{{ csrf() }}">
+      <input type="hidden" name="crop_id" value="{{ it.crop_id }}">
+      <input type="hidden" name="type" value="{{ it.type }}">
+      <button class="btn small">{{ t('guide.mark_done') }}</button>
+    </form>
+    {% endif %}
+  </div>
+{% endfor %}
+
+{% if planned %}
+<h2>📅 {{ t('guide.planned') }}</h2>
+{% for p in planned %}
+  <div class="card row">
+    <div><b>{{ p.title or t('tt.' ~ p.type) }}</b><br><small class="muted">{{ cname(p.crop_name, p.crop_type) if p.crop_type else '' }} · {{ fmt_date(p.due_date) }}</small></div>
+    <form method="post" action="{{ url_for('task_toggle', tid=p.id) }}">
+      <input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn small">✔ {{ t('c.done') }}</button>
+    </form>
+  </div>
+{% endfor %}
+{% endif %}
+{% endblock %}

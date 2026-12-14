@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% macro act(url, label, cls='') %}
+  <form method="post" action="{{ url }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn small {{ cls }}">{{ label }}</button></form>
+{% endmacro %}
+{% block body %}
+<h1>🛡️ {{ t('nav.admin') }}</h1>
+<div class="grid stats4">
+  <div class="tile"><b>{{ counts.users }}</b>{{ t('adm.users') }}</div>
+  <div class="tile"><b>{{ counts.posts }}</b>{{ t('nav.community') }}</div>
+  <div class="tile"><b>{{ counts.listings }}</b>{{ t('nav.market') }}</div>
+  <div class="tile"><b>{{ counts.reports }}</b>{{ t('adm.reports') }}</div>
+</div>
+
+<h2>🚩 {{ t('adm.reports') }}</h2>
+{% for r, tgt in reports %}
+  <div class="card">
+    <b>{{ t('rt.' ~ r.target_type) }} #{{ r.target_id }}</b>{% if tgt %}: {{ tgt.label }}{% if tgt.hidden %} <span class="pill no">{{ t('adm.hidden') }}</span>{% endif %}{% endif %}
+    <p class="pre">{{ r.reason }}</p>
+    <small class="muted">{{ r.reporter }} · {{ fmt_date(r.created) }}</small>
+    <div class="actions mt">
+      {% if r.target_type == 'post' %}<a class="btn small" href="{{ url_for('post_view', pid=r.target_id) }}">👁</a>{% endif %}
+      {{ act(url_for('admin_report', rid=r.id, action='hide'), t('adm.hide_close'), 'danger') }}
+      {{ act(url_for('admin_report', rid=r.id, action='dismiss'), t('adm.dismiss')) }}
+    </div>
+  </div>
+{% else %}<p class="muted">{{ t('c.none') }}</p>{% endfor %}
+
+<h2>🧺 {{ t('adm.listings') }}</h2>
+{% for l in listings %}
+  <div class="card row"><div><b>{{ l.produce }}</b> {% if l.hidden %}<span class="pill no">{{ t('adm.hidden') }}</span>{% endif %}<br><small class="muted">{{ l.seller }} · {{ money(l.price) }}</small></div>
+    {{ act(url_for('admin_hide', target='listing', tid=l.id), t('c.unhide') if l.hidden else t('c.hide')) }}</div>
+{% endfor %}
+
+<h2>🚜 {{ t('nav.equipment') }}</h2>
+{% for e in equip %}
+  <div class="card row"><div><b>{{ e.title }}</b> {% if e.hidden %}<span class="pill no">{{ t('adm.hidden') }}</span>{% endif %}<br><small class="muted">{{ e.owner }} · {{ money(e.rate) }}</small></div>
+    {{ act(url_for('admin_hide', target='equipment', tid=e.id), t('c.unhide') if e.hidden else t('c.hide')) }}</div>
+{% endfor %}
+
+<h2>👥 {{ t('adm.users') }}</h2>
+{% for u in users %}
+  <div class="card row"><div><b>{{ u.name }}</b> <span class="pill">{{ t('role.' ~ u.role) }}</span>{% if u.banned %} <span class="pill no">{{ t('adm.banned') }}</span>{% endif %}<br><small class="muted">{{ u.phone }} · {{ u.village }}</small></div>
+    {{ act(url_for('admin_ban', uid=u.id), t('c.unban') if u.banned else t('c.ban'), '' if u.banned else 'danger') }}</div>
+{% endfor %}
+{% endblock %}

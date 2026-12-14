@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2e7d32">
+<title>{% block title %}{{ t('app.name') }}{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{ url_for('home') }}">🌾 {{ t('app.name') }}</a>
+  <div class="langs">
+    {% for code, label in LANGS.items() %}
+      <a href="{{ url_for('set_lang', code=code) }}" class="{{ 'on' if code == lang }}">{{ label }}</a>
+    {% endfor %}
+  </div>
+</header>
+
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ t(m) }}</div>{% endfor %}
+  {% endwith %}
+  {% block body %}{% endblock %}
+</main>
+
+{% if me %}
+<nav class="bottom">
+  {% if me.role == 'farmer' %}
+    <a href="{{ url_for('home') }}" class="{{ 'on' if request.endpoint == 'home' }}"><span>🌤️</span>{{ t('nav.home') }}</a>
+    <a href="{{ url_for('crops') }}" class="{{ 'on' if request.endpoint and request.endpoint.startswith('crop') }}"><span>🌱</span>{{ t('nav.crops') }}</a>
+    <a href="{{ url_for('planner') }}" class="{{ 'on' if request.endpoint == 'planner' }}"><span>📅</span>{{ t('nav.planner') }}</a>
+    <a href="{{ url_for('money') }}" class="{{ 'on' if request.endpoint == 'money' }}"><span>₹</span>{{ t('nav.money') }}</a>
+    <a href="{{ url_for('more') }}" class="{{ 'on' if request.endpoint == 'more' }}"><span>☰</span>{{ t('nav.more') }}</a>
+  {% elif me.role == 'buyer' %}
+    <a href="{{ url_for('market') }}" class="{{ 'on' if request.endpoint == 'market' }}"><span>🧺</span>{{ t('nav.market') }}</a>
+    <a href="{{ url_for('equipment') }}" class="{{ 'on' if request.endpoint == 'equipment' }}"><span>🚜</span>{{ t('nav.equipment') }}</a>
+    <a href="{{ url_for('community') }}" class="{{ 'on' if request.endpoint == 'community' }}"><span>💬</span>{{ t('nav.community') }}</a>
+    <a href="{{ url_for('settings') }}" class="{{ 'on' if request.endpoint == 'settings' }}"><span>⚙️</span>{{ t('nav.settings') }}</a>
+  {% else %}
+    <a href="{{ url_for('admin') }}" class="{{ 'on' if request.endpoint == 'admin' }}"><span>🛡️</span>{{ t('nav.admin') }}</a>
+    <a href="{{ url_for('community') }}"><span>💬</span>{{ t('nav.community') }}</a>
+    <a href="{{ url_for('market') }}"><span>🧺</span>{{ t('nav.market') }}</a>
+    <a href="{{ url_for('settings') }}"><span>⚙️</span>{{ t('nav.settings') }}</a>
+  {% endif %}
+</nav>
+{% endif %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

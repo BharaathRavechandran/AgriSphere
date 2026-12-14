@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="row"><h1>{{ t('nav.community') }}</h1>
+  {% if me.role != 'buyer' %}<a class="btn primary small" href="{{ url_for('post_new') }}">＋ {{ t('comm.ask') }}</a>{% endif %}</div>
+{% for p in posts %}
+  <a class="card" href="{{ url_for('post_view', pid=p.id) }}">
+    <b>{{ p.title }}</b>
+    <p class="clip">{{ p.body }}</p>
+    <small class="muted">{{ p.author }} · {{ fmt_date(p.created) }} · 💬 {{ p.n }}</small>
+  </a>
+{% else %}<div class="card center">{{ t('comm.empty') }}</div>{% endfor %}
+{% endblock %}

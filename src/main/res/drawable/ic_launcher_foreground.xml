@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- two leaves on a stem -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,62 C40,60 32,50 32,36 C46,36 56,44 54,62 Z" />
+    <path
+        android:fillColor="#C8E6C9"
+        android:pathData="M54,56 C54,42 62,32 76,30 C78,44 70,56 54,56 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52,60 L56,60 L56,80 L52,80 Z" />
+</vector>

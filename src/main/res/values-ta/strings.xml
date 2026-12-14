@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">AgriSphere</string>
+    <string name="offline_message">இணைய இணைப்பு இல்லை.\nAgriSphere செயல்பட இணையம் தேவை.</string>
+    <string name="retry">மீண்டும் முயல்</string>
+</resources>

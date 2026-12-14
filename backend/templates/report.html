@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>🚩 {{ t('c.report') }}</h1>
+<form method="post" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <label>{{ t('report.reason') }}<textarea name="reason" required maxlength="300" rows="4"></textarea></label>
+  <button class="btn primary">{{ t('c.submit') }}</button>
+  <a class="btn" href="javascript:history.back()">{{ t('c.cancel') }}</a>
+</form>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card center"><h1>{{ code }}</h1><p>{{ t('err.' ~ code) }}</p><a class="btn primary" href="{{ url_for('home') }}">{{ t('c.back') }}</a></div>
+{% endblock %}

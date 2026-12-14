@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% macro taskrow(tk) %}
+  <div class="card row">
+    <div><b>{{ tk.title or t('tt.' ~ tk.type) }}</b><br><small class="muted">{{ cname(tk.crop_name, tk.crop_type) if tk.crop_type else '' }} · {{ fmt_date(tk.due_date) }}</small></div>
+    <div class="actions">
+      <form method="post" action="{{ url_for('task_toggle', tid=tk.id) }}"><input type="hidden" name="csrf" value="{{ csrf() }}">
+        <button class="btn small">{{ '↩' if tk.done else '✔' }}</button></form>
+      <form method="post" action="{{ url_for('task_delete', tid=tk.id) }}" data-confirm="{{ t('c.confirm_delete') }}"><input type="hidden" name="csrf" value="{{ csrf() }}">
+        <button class="btn small danger">🗑</button></form>
+    </div>
+  </div>
+{% endmacro %}
+{% block body %}
+<h1>{{ t('nav.planner') }}</h1>
+<form method="post" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <label>{{ t('plan.type') }}
+    <select name="type">{% for ty in types %}<option value="{{ ty }}">{{ t('tt.' ~ ty) }}</option>{% endfor %}</select></label>
+  <label>{{ t('nav.crops') }}
+    <select name="crop_id"><option value="">—</option>{% for c in mycrops %}<option value="{{ c.id }}">{{ cname(c.name, c.crop_type) }}</option>{% endfor %}</select></label>
+  <label>{{ t('plan.title') }} <small>({{ t('c.optional') }})</small><input name="title" maxlength="120"></label>
+  <label>{{ t('c.date') }}<input type="date" name="due_date" value="{{ today }}" required></label>
+  <button class="btn primary">＋ {{ t('c.add') }}</button>
+</form>
+{% if overdue %}<h2 class="badtxt">⚠️ {{ t('plan.overdue') }}</h2>{% for tk in overdue %}{{ taskrow(tk) }}{% endfor %}{% endif %}
+<h2>{{ t('plan.today') }}</h2>
+{% for tk in due_today %}{{ taskrow(tk) }}{% else %}<p class="muted">{{ t('c.none') }}</p>{% endfor %}
+<h2>{{ t('plan.upcoming') }}</h2>
+{% for tk in upcoming %}{{ taskrow(tk) }}{% else %}<p class="muted">{{ t('c.none') }}</p>{% endfor %}
+{% if done %}<h2>{{ t('plan.completed') }}</h2>{% for tk in done %}{{ taskrow(tk) }}{% endfor %}{% endif %}
+{% endblock %}

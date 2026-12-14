@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ t('crop.edit') if crop else t('crop.add') }}</h1>
+<form method="post" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <label>{{ t('crop.type') }}
+    <select name="crop_type" id="crop_type">
+      {% for k in CROPS %}<option value="{{ k }}" {{ 'selected' if crop and crop.crop_type == k }}>{{ t('crop.' ~ k) }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>{{ t('crop.custom_name') }} <small>({{ t('c.optional') }})</small>
+    <input name="name" maxlength="60" value="{{ crop.name if crop else '' }}" placeholder="{{ t('crop.' ~ crop.crop_type) if crop else '' }}"></label>
+  <label>{{ t('crop.field') }}<input name="field_name" maxlength="80" value="{{ crop.field_name if crop else '' }}"></label>
+  <label>{{ t('c.acres') }}<input name="area" type="number" step="0.01" min="0" inputmode="decimal" value="{{ crop.area if crop else '' }}"></label>
+  <label>{{ t('crop.planting') }}<input name="planting_date" type="date" required value="{{ crop.planting_date if crop else today }}"></label>
+  <label>{{ t('crop.duration') }} <small>({{ t('c.optional') }})</small>
+    <input name="duration" type="number" min="20" max="800" inputmode="numeric" value="{{ crop.duration_days if crop else '' }}"></label>
+  <div id="water-wrap" hidden>
+    <label>{{ t('crop.water') }}
+      <select name="water">{% for l in levels %}<option value="{{ l }}" {{ 'selected' if (crop and crop.water_need == l) or (not crop and l == 'med') }}>{{ t('water.' ~ l) }}</option>{% endfor %}</select>
+    </label>
+  </div>
+  <label>{{ t('c.notes') }}<textarea name="notes" maxlength="500" rows="3">{{ crop.notes if crop else '' }}</textarea></label>
+  <button class="btn primary">{{ t('c.save') }}</button>
+  <a class="btn" href="{{ url_for('crops') }}">{{ t('c.cancel') }}</a>
+</form>
+{% endblock %}
