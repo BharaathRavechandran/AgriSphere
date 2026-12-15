@@ -10,11 +10,16 @@
 <body>
 <header class="top">
   <a class="brand" href="{{ url_for('home') }}">🌾 {{ t('app.name') }}</a>
-  <div class="langs">
-    {% for code, label in LANGS.items() %}
-      <a href="{{ url_for('set_lang', code=code) }}" class="{{ 'on' if code == lang }}">{{ label }}</a>
-    {% endfor %}
-  </div>
+    <div class="language-picker">
+      <label for="language-select">Languages</label>
+      <select id="language-select" onchange="if (this.value) window.location.href = this.value">
+        {% for code, label in LANGS.items() %}
+        <option value="{{ url_for('set_lang', code=code) }}" {% if code == lang %}selected{% endif %}>
+          {{ label }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
 </header>
 
 <main>
