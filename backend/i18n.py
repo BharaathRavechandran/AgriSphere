@@ -7,7 +7,14 @@ To add a language (Telugu, Kannada, Malayalam, Hindi ...):
 """
 from collections import defaultdict
 
-LANGS = {"en": "English", "ta": "தமிழ்"}
+LANGS = {
+    "en": "English",
+    "ta": "தமிழ்",
+    "hi": "हिन्दी",
+    "kn": "ಕನ್ನಡ",
+    "ml": "മലയാളം",
+    "te": "తెలుగు",
+}
 
 # name: (lat, lon, tamil name)
 DISTRICTS = {
