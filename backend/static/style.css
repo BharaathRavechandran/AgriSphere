@@ -72,3 +72,38 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--green);border-co
 .chips a.on{background:var(--green);color:#fff;border-color:var(--green)}
 .search{display:flex;gap:8px}.search input{margin:0}
 [hidden]{display:none!important}
+
+
+.language-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: white;
+  font-size: 14px;
+  flex: 0 0 auto;
+}
+
+.language-picker label {
+  display: inline;
+  margin: 0;
+  color: white;
+  font-size: 13px;
+}
+
+.language-picker select {
+  width: 140px;
+  max-width: 42vw;
+  margin: 0;
+  padding: 7px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  background: #2e7d32;
+  color: white;
+  font-size: 14px;
+}
+
+.language-picker option {
+  background: white;
+  color: #222;
+}
