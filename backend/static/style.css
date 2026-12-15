@@ -92,15 +92,23 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--green);border-co
 }
 
 .language-picker select {
-  width: 140px;
+  min-width: 140px;
   max-width: 42vw;
   margin: 0;
-  padding: 7px 8px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 8px;
-  background: #2e7d32;
-  color: white;
+  padding: 9px 12px;
+  border: 2px solid #ffd166;
+  border-radius: 12px;
+  background-color: #fff7d6;
+  color: #185c2b;
   font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+}
+
+.language-picker select:focus {
+  outline: 3px solid rgba(255, 209, 102, 0.45);
+  border-color: #ffe08a;
 }
 
 .language-picker option {
