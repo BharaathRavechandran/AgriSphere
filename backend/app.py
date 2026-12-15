@@ -7,7 +7,7 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from functools import wraps
 
-from flask import (Flask, abort, flash, g, redirect, render_template, request,
+from flask import (Flask, abort, flash, g, jsonify, redirect, render_template, request,
                    session, url_for)
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -761,6 +761,30 @@ def create_app(config=None):
     def err(e):
         return render_template("error.html", code=e.code), e.code
 
+    @app.post("/api/support-chat")
+    def support_chat():
+        data = request.get_json(silent=True) or {}
+        message = str(data.get("message", "")).strip().lower()[:300]
+
+        if not message:
+            reply = "Type a question and I’ll try to help."
+        elif any(word in message for word in ("login", "log in", "password", "கடவுச்சொல்", "உள்நுழை")):
+            reply = "To log in, enter your registered mobile number and password. Use Settings to change your password."
+        elif any(word in message for word in ("weather", "rain", "வானிலை", "மழை")):
+            reply = "Choose your district in Settings to get local weather. The Weather page shows the forecast."
+        elif any(word in message for word in ("crop", "பயிர்")):
+            reply = "Open Crops and choose Add crop. Enter the crop, planting date, and field details."
+        elif any(word in message for word in ("task", "guide", "irrigation", "வேலை", "பாசனம்")):
+            reply = "Open Today to see the Daily Task Guide. Add a crop and set your district for advice based on crop stage and weather."
+        elif any(word in message for word in ("market", "sell", "சந்தை", "விற்பனை")):
+            reply = "Open Market to list produce for sale or search listings."
+        elif any(word in message for word in ("hello", "hi", "வணக்கம்")):
+            reply = "Hello! Ask me about login, crops, weather, daily tasks, or the market."
+        else:
+            reply = "I can help with login, crops, weather, daily tasks, and the market. Ask about one of these."
+
+        return jsonify({"reply": reply})
+      
     return app
 
 
