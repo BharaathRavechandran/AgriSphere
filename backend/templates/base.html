@@ -127,7 +127,6 @@
     try {
       const response = await fetch("/api/support-chat", {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: new URLSearchParams({
           message: message,
           csrf: form.querySelector('input[name="csrf"]').value
