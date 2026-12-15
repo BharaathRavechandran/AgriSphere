@@ -763,7 +763,7 @@ def create_app(config=None):
 
     @app.post("/api/support-chat")
     def support_chat():
-        data = request.get_json(silent=True) or {}
+        data = request.form
         message = str(data.get("message", "")).strip().lower()[:300]
 
         if not message:
