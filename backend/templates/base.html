@@ -54,12 +54,22 @@
 
 <style>
   #agri-chat-button {
-    position: fixed; right: 18px; bottom: 18px; z-index: 9999;
-    border: 0; border-radius: 24px; padding: 12px 18px;
-    color: white; background: #237a3b; font-size: 16px; cursor: pointer;
+    position: fixed;
+    right: 16px;
+    bottom: calc(100px + env(safe-area-inset-bottom));
+    z-index: 9999;
+    border: 0;
+    border-radius: 24px;
+    padding: 10px 16px;
+    color: white;
+    background: #237a3b;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
   }
   #agri-chat-box {
-    display: none; position: fixed; right: 18px; bottom: 72px; z-index: 9999;
+    display: none; position: fixed; right: 18px; bottom: calc(160px + env(safe-area-inset-bottom)); z-index: 9999;
     width: min(340px, calc(100vw - 36px)); height: 420px;
     background: white; border: 1px solid #ccc; border-radius: 14px;
     box-shadow: 0 4px 20px #0003; overflow: hidden; color: #222;
